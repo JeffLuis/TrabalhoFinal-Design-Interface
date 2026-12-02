@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personagens — Arquivo de Contenção</title>
+<meta name="description" content="Consulta, busca e exclusão de personagens de Resident Evil cadastrados em uma tabela do Supabase.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/crud.css">
+<script type="module" src="js/site-components.js"></script>
+<script type="module" src="js/lista.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<site-header></site-header>
+
+<main class="site-main" id="conteudo">
+  <div class="wrap">
+
+    <section class="section section--flush" aria-labelledby="titulo-pagina">
+      <div class="section__head">
+        <p class="eyebrow">Trabalho final</p>
+        <h1 id="titulo-pagina">Personagens</h1>
+        <p>
+          Consulte, procure, edite e exclua os personagens cadastrados. Os dados ficam em uma
+          tabela do Supabase e esta página os lê por uma API REST.
+        </p>
+      </div>
+
+      <div class="barra-crud">
+        <form class="filtro" id="filtro" role="search">
+          <div class="campo campo--busca">
+            <label for="busca">Buscar pelo nome</label>
+            <input class="controle" type="search" id="busca" maxlength="60" autocomplete="off" placeholder="Ex.: Jill">
+          </div>
+          <div class="campo">
+            <label for="filtro-funcao">Função</label>
+            <select class="controle" id="filtro-funcao">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Buscar</button>
+        </form>
+        <a class="btn" href="personagem-form.html">+ Novo personagem</a>
+      </div>
+
+      <p class="mensagem" id="mensagem" role="status" hidden></p>
+      <p class="contador-lista" id="contador" aria-live="polite"></p>
+      <div class="card-grid" id="lista"></div>
+    </section>
+
+  </div>
+</main>
+
+<dialog class="dialogo" id="dialogo-exclusao" aria-labelledby="titulo-exclusao">
+  <h2 id="titulo-exclusao">Excluir personagem?</h2>
+  <p id="texto-exclusao"></p>
+  <div class="dialogo__acoes">
+    <button type="button" class="btn btn--ghost" id="botao-cancelar">Cancelar</button>
+    <button type="button" class="btn btn--perigo" id="botao-confirmar">Excluir</button>
+  </div>
+</dialog>
+
+<site-footer></site-footer>
+
+</body>
+</html>

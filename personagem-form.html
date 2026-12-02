@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de personagem — Arquivo de Contenção</title>
+<meta name="description" content="Formulário para cadastrar e editar personagens de Resident Evil em uma tabela do Supabase.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/crud.css">
+<script type="module" src="js/site-components.js"></script>
+<script type="module" src="js/formulario.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<site-header></site-header>
+
+<main class="site-main" id="conteudo">
+  <div class="wrap">
+
+    <section class="section section--flush" aria-labelledby="titulo-pagina">
+      <div class="section__head">
+        <p class="eyebrow">Trabalho final</p>
+        <h1 id="titulo-pagina">Novo personagem</h1>
+        <p id="introducao">
+          Preencha os campos e clique em Salvar personagem. Os dados são gravados em uma tabela
+          do Supabase por uma API REST.
+        </p>
+      </div>
+
+      <p class="mensagem" id="mensagem" role="status" hidden></p>
+      <p class="atalho" id="atalho" hidden><a href="personagens.html">Ver a lista de personagens</a></p>
+
+      <form class="form-crud" id="formulario" novalidate>
+        <fieldset class="form-crud__campos" id="campos">
+          <legend class="visually-hidden">Dados do personagem</legend>
+
+          <div class="campo" data-campo="nome">
+            <label for="nome">Nome do personagem</label>
+            <input class="controle" type="text" id="nome" name="nome" maxlength="60" autocomplete="off" required aria-describedby="dica-nome erro-nome">
+            <span class="campo__dica" id="dica-nome">De 2 a 60 caracteres. Não pode repetir um nome já cadastrado.</span>
+            <span class="campo__erro" id="erro-nome" aria-live="polite"></span>
+          </div>
+
+          <div class="campo" data-campo="jogo_estreia">
+            <label for="jogo_estreia">Jogo de estreia</label>
+            <select class="controle" id="jogo_estreia" name="jogo_estreia" required aria-describedby="erro-jogo_estreia">
+              <option value="">Escolha um jogo</option>
+            </select>
+            <span class="campo__erro" id="erro-jogo_estreia" aria-live="polite"></span>
+          </div>
+
+          <fieldset class="campo grupo" data-campo="funcao" aria-describedby="erro-funcao">
+            <legend>Função na história</legend>
+            <div class="grupo__opcoes" id="opcoes-funcao"></div>
+            <span class="campo__erro" id="erro-funcao" aria-live="polite"></span>
+          </fieldset>
+
+          <div class="campo" data-campo="status">
+            <label for="status">Status</label>
+            <select class="controle" id="status" name="status" aria-describedby="erro-status">
+              <option value="Desconhecido">Desconhecido</option>
+            </select>
+            <span class="campo__erro" id="erro-status" aria-live="polite"></span>
+          </div>
+
+          <div class="campo" data-campo="popularidade">
+            <label for="popularidade">Popularidade entre os fãs</label>
+            <div class="faixa">
+              <input class="controle controle--faixa" type="range" id="popularidade" name="popularidade" min="1" max="10" step="1" value="5" aria-describedby="erro-popularidade">
+              <output class="faixa__valor" id="saida-popularidade" for="popularidade">5</output>
+            </div>
+            <span class="campo__dica">De 1 (pouco conhecido) a 10 (ícone da franquia).</span>
+            <span class="campo__erro" id="erro-popularidade" aria-live="polite"></span>
+          </div>
+
+          <div class="campo" data-campo="descricao">
+            <label for="descricao">Descrição (opcional)</label>
+            <textarea class="controle" id="descricao" name="descricao" rows="4" maxlength="300" aria-describedby="contador-descricao erro-descricao"></textarea>
+            <span class="campo__dica" id="contador-descricao">0/300</span>
+            <span class="campo__erro" id="erro-descricao" aria-live="polite"></span>
+          </div>
+
+          <div class="form-crud__acoes">
+            <button class="btn" type="submit" id="botao-salvar">Salvar personagem</button>
+            <button class="btn btn--ghost" type="button" id="botao-limpar">Limpar campos</button>
+            <a class="btn btn--ghost" href="personagens.html">Voltar para a lista</a>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+  </div>
+</main>
+
+<site-footer></site-footer>
+
+</body>
+</html>
